@@ -1,4 +1,4 @@
-import { run, claudeCode } from "@ai-hero/sandcastle";
+import { run, cursor } from "@ai-hero/sandcastle";
 import { docker } from "@ai-hero/sandcastle/sandboxes/docker";
 
 const [prd, plan] = process.argv.slice(2);
@@ -9,7 +9,7 @@ if (!prd || !plan) {
 }
 
 await run({
-  agent: claudeCode("claude-opus-4-6"),
+  agent: cursor("claude-opus-4-6"),
   sandbox: docker(),
   promptFile: "./.sandcastle/prompt.md",
   maxIterations: 3,
